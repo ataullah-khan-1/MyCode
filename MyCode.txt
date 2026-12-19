@@ -1,5 +1,1 @@
-foreach ($n in $h) { try { "== DNS $n -> " + ((Resolve-DnsName $n -ErrorAction Stop | ? IPAddress | % IPAddress) -join ', ') } catch { "== DNS $n -> " + $_.Exception.Message } }
-foreach ($w in $h[0..1]) { try { $r = Invoke-WebRequest "https://$w/" -UseBasicParsing -TimeoutSec 20 -Proxy 'http:' -ProxyUseDefaultCredentials; "== VIA PROXY $w -> $($r.StatusCode)" } catch { "== VIA PROXY $w -> " + $_.Exception.Message } }
-foreach ($p in ) { foreach ($s in $h[2..3]) { "== SQL $s`:$p -> " + (Test-NetConnection $s -Port $p -WarningAction SilentlyContinue).TcpTestSucceeded } }
-
-| % { "$_ -> " + ((Resolve-DnsName $_ | ? IPAddress | % IPAddress) -join ', ') }
+test
